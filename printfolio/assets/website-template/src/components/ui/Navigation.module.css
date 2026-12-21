@@ -1,0 +1,72 @@
+.header {
+  position: fixed;
+  inset-inline: 0;
+  display: flex;
+  align-items: center;
+  padding-inline: var(--gutter);
+  text-transform: uppercase;
+  color: var(--text);
+  pointer-events: none;
+}
+.header :is(a, button, nav) { pointer-events: auto; }
+.header {
+  top: 0;
+  height: var(--header);
+  justify-content: space-between;
+  z-index: var(--z-header);
+  background: linear-gradient(color-mix(in srgb, var(--surface) 75%, transparent), transparent);
+}
+.brand, .trigger {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.brand {
+  gap: 0.52em;
+  font-size: clamp(18px, 1.56vw, 31px);
+  font-family: var(--display);
+  font-weight: 400;
+  white-space: nowrap;
+}
+.brand img { width: min(3.5em, 12svh); height: auto; max-height: calc(var(--header) - 18px); object-fit: contain; }
+[data-theme="spider"] .brand img {
+  filter: invert(1);
+}
+[data-theme="finale"] .brand { visibility: hidden; }
+.trigger { justify-content: center; width: 44px; margin-inline: -9px -12px; }
+.trigger svg { transition: transform var(--ease); }
+.trigger:hover svg, .header:has(:popover-open) .trigger svg { transform: rotate(45deg); }
+.menu {
+  position: fixed;
+  inset: calc(var(--header) - 6px) var(--gutter) auto auto;
+  width: min(330px, 86vw);
+  margin: 0;
+  border: none;
+  padding: 10px 24px;
+  color: var(--paper);
+  background: var(--ink);
+  box-shadow: 0 12px 40px #0003;
+}
+.menu a, .motion {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 60px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.menu a + a, .motion { border-top: 1px solid #fff3; }
+.menu span { font: 12px var(--mono); }
+.motion { width: 100%; text-transform: uppercase; font-family: inherit; }
+.motion:hover, .menu a:hover, .menu a[aria-current] { color: var(--brand-top, #ff8153); }
+
+@media (max-width: 640px) {
+  .brand { font-size: min(4.4vw, 18px); }
+}
+@media (max-height: 560px) {
+  .header { height: 54px; }
+  .menu { top: 50px; max-height: calc(100svh - 58px); }
+}
+@media (prefers-reduced-motion: reduce), (max-height: 359px) {
+  .motion { display: none; }
+}

@@ -1,0 +1,50 @@
+@import './tokens.css';
+
+@font-face {
+  font-family: 'AlphaLyrae';
+  src: url('/fonts/AlphaLyrae-Medium.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; }
+body, h1, h2, p { margin: 0; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+button { padding: 0; background: transparent; border: 0; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+::selection { background: #f95621; color: #14110c; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --ease: 0s; }
+}
+
+main { overflow: clip; }
+
+.credits {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: var(--deep-brown);
+  color: var(--paper);
+  font-size: clamp(20px, 1.75vw, 40px);
+  view-timeline-name: --credits;
+}
+
+@supports (animation-timeline: view()) {
+  main[data-motion] + .credits span {
+    animation: reveal-credit auto linear both;
+    animation-timeline: --credits;
+    animation-range: entry 45% entry 90%;
+  }
+}
+@keyframes reveal-credit {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

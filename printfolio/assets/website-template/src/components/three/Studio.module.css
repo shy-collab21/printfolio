@@ -1,0 +1,58 @@
+.slot {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  pointer-events: none;
+}
+.studio {
+  position: absolute;
+  inset: 20px 0;
+  isolation: isolate;
+}
+.studio[data-ready="false"] { visibility: hidden; }
+.studio::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+.studio[data-light="warm"] { container-type: size; }
+/* The silhouette sits behind the canvas so the moving figure can cross its edge. */
+.studio[data-light="warm"]::before {
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(105cqw, 122cqh);
+  aspect-ratio: 1.16;
+  background: radial-gradient(ellipse closest-side, var(--brand-middle, #bb754c), transparent);
+  filter: blur(min(2.35cqw, 2.73cqh, 16px));
+}
+:global(html[data-legacy]) .studio[data-light="warm"]::before {
+  --ear: #ffcc80 0%, #eda352 49%, #b76939 55%, #c47b47 89%, transparent 100%;
+  background:
+    radial-gradient(ellipse 49% 44% at 50% 56%, #a7613d 5%, #bb754c 53%, #d18e5b 88%, #df9c67df 96%, transparent 100%),
+    radial-gradient(circle min(15cqw, 17.4cqh) at 19% 20%, var(--ear)),
+    radial-gradient(circle min(15cqw, 17.4cqh) at 81% 20%, var(--ear));
+  filter: blur(min(2.35cqw, 2.73cqh, 16px));
+}
+.studio[data-light="warm"]::after {
+  content: '';
+  position: absolute;
+  inset: 81% 10% -5%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse closest-side, #6a351c66, transparent);
+}
+.studio[data-light="cool"]::before {
+  inset: -12% -16%;
+  background: radial-gradient(ellipse closest-side, #77787a 0%, #68696c 51%, #4f5052d9 73%, transparent);
+}
+.studio[tabindex="0"] {
+  pointer-events: auto;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+@media (max-height: 560px) {
+  .studio { inset: 16px 0; }
+}

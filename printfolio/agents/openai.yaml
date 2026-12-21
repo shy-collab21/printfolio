@@ -1,0 +1,4 @@
+interface:
+  display_name: "Printfolio"
+  short_description: "将两件 3D 打印作品制作成带滚动转场和交互模型的品牌网站"
+  default_prompt: "使用 $printfolio 为我的两件 3D 打印作品制作品牌网站，先检查模型并和我确认视觉方向。"

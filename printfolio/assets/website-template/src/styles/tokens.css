@@ -1,0 +1,29 @@
+:root {
+  --deep-brown: var(--brand-ink, #3b1a12);
+  --ink: var(--brand-ink, #181510);
+  --paper: var(--brand-paper, #fff9ed);
+  --gutter: clamp(22px, 4.15vw, 86px);
+  --header: clamp(72px, 9.6svh, 106px);
+  --display: 'AlphaLyrae', 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --label-size: clamp(11px, 0.86vw, 15px);
+  --z-header: 6;
+  --ease: 200ms ease-out;
+}
+
+[data-theme="hero"] {
+  --surface: var(--brand-top, #f6d6b6);
+  --text: var(--ink);
+}
+[data-theme="bear"] {
+  --surface: var(--brand-highlight, #f6e9d5);
+  --text: var(--brand-ink, #493022);
+}
+[data-theme="spider"] {
+  --surface: #080808;
+  --text: #f4f4f4;
+}
+[data-theme="finale"] {
+  --surface: var(--brand-highlight, #ede9df);
+  --text: var(--brand-ink, #242424);
+}
